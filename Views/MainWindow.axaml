@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HabitTracker.ViewModels"
+        xmlns:models="using:HabitTracker.Models"
+        x:Class="HabitTracker.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="520"
+        Height="420"
+        Title="Habit Tracker">
+
+    <StackPanel Margin="16" Spacing="10">
+
+        <TextBlock Text="Habit Tracker"
+                   FontSize="22" />
+
+        <!-- Add new habit -->
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox Width="300"
+                     Watermark="Enter habit name"
+                     Text="{Binding NewHabitName, Mode=TwoWay}" />
+
+            <Button Content="Add"
+                    Width="80"
+                    Click="Add_Click" />
+        </StackPanel>
+
+        <!-- Habits list -->
+        <ListBox Height="240"
+                 ItemsSource="{Binding Habits}"
+                 SelectedItem="{Binding SelectedHabit, Mode=TwoWay}">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Habit">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="10">
+                        <TextBlock Text="{Binding Name}" />
+                        <TextBlock Text="✓"
+                                   IsVisible="{Binding IsCompleted}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+
+        </ListBox>
+
+        <!-- Actions -->
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Mark as done"
+                    Click="Done_Click" />
+
+            <Button Content="Delete"
+                    Click="Delete_Click" />
+        </StackPanel>
+
+    </StackPanel>
+</Window>

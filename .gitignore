@@ -1,0 +1,13 @@
+# Rider / JetBrains
+.idea/
+
+# .NET
+bin/
+obj/
+
+# macOS
+.DS_Store
+
+# User-specific
+*.user
+*.suo
